@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Orders · ShopLite</title><link rel="stylesheet" href="/style.css"></head>
+<body><main><h1>Your orders</h1><div id="orders"></div></main>
+<script src="/app.js"></script><script>
+header();
+api('GET', '/api/orders').then(r => {
+  orders.innerHTML = r.data.orders.length ? `<table><thead><tr><th>Order</th><th>Items</th><th>Total</th><th>Status</th></tr></thead><tbody>${r.data.orders.map(o =>
+    `<tr data-testid="order-row" data-id="${o.id}"><td>#${o.id}</td><td>${o.items.map(i => i.name + ' × ' + i.qty).join(', ')}</td><td>${rupees(o.total)}</td><td>${o.status}</td></tr>`).join('')}</tbody></table>` : '<p>No orders yet.</p>';
+});
+</script></body></html>

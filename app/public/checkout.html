@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Checkout · ShopLite</title><link rel="stylesheet" href="/style.css"></head>
+<body><main><h1>Checkout</h1>
+<form id="checkout" novalidate>
+<label for="fullName">Full name</label><input id="fullName" autocomplete="name"><p class="error" data-error="fullName"></p>
+<label for="address">Address</label><textarea id="address" autocomplete="street-address"></textarea><p class="error" data-error="address"></p>
+<label for="pincode">PIN code</label><input id="pincode" inputmode="numeric" autocomplete="postal-code"><p class="error" data-error="pincode"></p>
+<p id="form-error" class="error" role="alert"></p>
+<button class="primary" type="submit">Place order</button></form>
+<div id="done" hidden><h2 class="ok">Order placed</h2><p>Order number: <strong data-testid="order-id"></strong></p><p>Total paid: <span data-testid="order-total"></span></p></div></main>
+<script src="/app.js"></script><script>
+header();
+checkout.onsubmit = async e => {
+  e.preventDefault(); document.querySelectorAll('[data-error]').forEach(p => (p.textContent = '')); document.getElementById('form-error').textContent = '';
+  const r = await api('POST', '/api/orders', { fullName: fullName.value, address: address.value, pincode: pincode.value.trim() });
+  if (r.status === 422) { for (const [k, m] of Object.entries(r.data.errors)) document.querySelector(`[data-error=${k}]`).textContent = m; return; }
+  if (!r.ok) { document.getElementById('form-error').textContent = r.data.message; return; }
+  checkout.hidden = true; done.hidden = false;
+  document.querySelector('[data-testid=order-id]').textContent = r.data.id; document.querySelector('[data-testid=order-total]').textContent = rupees(r.data.total);
+  document.querySelector('[data-testid=cart-count]').textContent = 0;
+};
+</script></body></html>

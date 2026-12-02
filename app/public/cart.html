@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Cart · ShopLite</title><link rel="stylesheet" href="/style.css"></head>
+<body><main><h1>Your cart</h1><div id="cart"></div></main>
+<script src="/app.js"></script><script>
+header();
+async function load() {
+  const r = await api('GET', '/api/cart'); const c = r.data;
+  if (!c.items.length) { cart.innerHTML = '<p data-testid="empty-cart">Your cart is empty.</p>'; return; }
+  cart.innerHTML = `<table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th></th></tr></thead><tbody>${c.items.map(i =>
+    `<tr data-testid="cart-row"><td>${i.name}</td><td data-testid="qty">${i.qty}</td><td>${rupees(i.lineTotal)}</td><td><button type="button" data-remove="${i.productId}" aria-label="Remove ${i.name}">Remove</button></td></tr>`).join('')}</tbody></table>
+    <p>Subtotal: <span data-testid="subtotal">${rupees(c.subtotal)}</span></p><p>Shipping: <span data-testid="shipping">${c.shipping ? rupees(c.shipping) : 'Free'}</span></p>
+    <p><strong>Total: <span data-testid="total">${rupees(c.total)}</span></strong></p><a href="/checkout"><button class="primary" type="button">Checkout</button></a>`;
+}
+cart.onclick = async e => { const id = e.target.dataset.remove; if (id) { await api('DELETE', '/api/cart/' + id); load(); } };
+load();
+</script></body></html>

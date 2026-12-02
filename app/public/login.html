@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Log in · ShopLite</title><link rel="stylesheet" href="/style.css"></head>
+<body><main><h1>Log in to ShopLite</h1>
+<form id="login" novalidate>
+<label for="username">Username</label><input id="username" name="username" autocomplete="username">
+<label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password">
+<p id="login-error" class="error" role="alert"></p>
+<button class="primary" type="submit">Log in</button></form></main>
+<script src="/app.js"></script><script>
+document.getElementById('login').onsubmit = async e => {
+  e.preventDefault();
+  const r = await api('POST', '/api/login', { username: username.value.trim(), password: password.value });
+  if (r.ok) location.href = '/products'; else document.getElementById('login-error').textContent = r.data.message;
+};
+</script></body></html>

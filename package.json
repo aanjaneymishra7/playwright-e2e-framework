@@ -1,0 +1,35 @@
+{
+  "name": "playwright-e2e-framework",
+  "version": "1.0.0",
+  "description": "Playwright + TypeScript end-to-end test framework: page objects, fixtures, API + UI tests, accessibility checks and CI",
+  "scripts": {
+    "app": "TEST_MODE=1 node app/server.js",
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:api": "playwright test --project=api",
+    "test:ui": "playwright test --project=desktop-chrome",
+    "test:mobile": "playwright test --project=mobile-chrome",
+    "typecheck": "tsc --noEmit -p .",
+    "report": "playwright show-report"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aanjaneymishra7/playwright-e2e-framework.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aanjaneymishra7/playwright-e2e-framework/issues"
+  },
+  "homepage": "https://github.com/aanjaneymishra7/playwright-e2e-framework#readme",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^22.20.7",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "express": "^4.22.3"
+  },
+  "private": true
+}
